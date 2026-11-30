@@ -1,7 +1,7 @@
 import bathroomImage from '@/assets/images/applications/bathroom.webp'
 import floorImage from '@/assets/images/applications/floor.webp'
 import wallsImage from '@/assets/images/applications/Oxi-NY.webp'
-import kitchenImage from '@/assets/images/applications/office.webp'
+import commercialImage from '@/assets/images/applications/office.webp'
 
 export type ApplicationItem = {
   id: string
@@ -34,15 +34,15 @@ export const applicationsSectionData: ApplicationsSectionData = {
       title: 'Мікроцемент у ванній кімнаті',
       text: 'Мікроцемент для стін, підлоги та душових зон. Безшовне вологостійке покриття для сучасної ванної кімнати. Стильно та практично.',
       image: bathroomImage,
-      imageAlt: 'Ванна кімната з мікроцементом',
+      imageAlt: 'Інтер’єр ванної кімнати з покриттям із мікроцементу',
       buttonLabel: 'Збільшити фото',
     },
     {
       id: 'floor',
       title: 'Мікроцемент для підлоги',
-      text: 'Безшовне декоративне покриття для підлоги без плитки та швів. Практичне рішення для житлових і комерційних приміщень. Міцна, тепла на дотик і зносостійка.',
+      text: 'Безшовне декоративне покриття для підлоги без плитки та швів. Практичне рішення для житлових і комерційних приміщень. Міцне, тепле на дотик і зносостійке.',
       image: floorImage,
-      imageAlt: 'Підлога з мікроцементу',
+      imageAlt: 'Безшовна підлога з мікроцементу',
       buttonLabel: 'Збільшити фото',
     },
     {
@@ -50,15 +50,15 @@ export const applicationsSectionData: ApplicationsSectionData = {
       title: 'Мікроцемент для стін',
       text: 'Декоративне покриття для стін із безшовною фактурою. Підходить для сучасних житлових і комерційних інтер’єрів. Міцне, зносостійке та гігієнічне рішення для стін.',
       image: wallsImage,
-      imageAlt: 'Стіна з мікроцементом',
+      imageAlt: 'Стіна з декоративним покриттям із мікроцементу',
       buttonLabel: 'Збільшити фото',
     },
     {
-      id: 'kitchen',
+      id: 'commercial',
       title: 'Мікроцемент для комерції',
       text: 'Декоративне покриття для кафе, магазинів, офісів і студій. Безшовні поверхні для сучасних комерційних інтер’єрів.',
-      image: kitchenImage,
-      imageAlt: 'Рецепшн з мікроцементом',
+      image: commercialImage,
+      imageAlt: 'Зона рецепції з оздобленням із мікроцементу',
       buttonLabel: 'Збільшити фото',
     },
   ],

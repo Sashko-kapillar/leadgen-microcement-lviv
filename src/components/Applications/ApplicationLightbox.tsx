@@ -7,108 +7,81 @@ type ApplicationLightboxProps = {
 }
 
 const ApplicationLightbox = ({ item, onClose }: ApplicationLightboxProps) => {
-  const dialogRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
-    if (!item) return
+    const dialog = dialogRef.current
+
+    if (!dialog || !item) return
 
     const previousBodyOverflow = document.body.style.overflow
-    const dialogElement = dialogRef.current
-    const previouslyFocusedElement =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null
 
-    const getFocusableElements = () => {
-      if (!dialogElement) return []
-
-      return Array.from(
-        dialogElement.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      ).filter(element => !element.hasAttribute('disabled') && !element.getAttribute('aria-hidden'))
+    if (!dialog.open) {
+      dialog.showModal()
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose()
-        return
-      }
-
-      if (event.key !== 'Tab') return
-
-      const focusableElements = getFocusableElements()
-
-      if (!focusableElements.length) {
-        event.preventDefault()
-        dialogElement?.focus()
-        return
-      }
-
-      const firstElement = focusableElements[0]
-      const lastElement = focusableElements[focusableElements.length - 1]
-
-      if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault()
-        lastElement.focus()
-        return
-      }
-
-      if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault()
-        firstElement.focus()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
     document.body.style.overflow = 'hidden'
 
-    requestAnimationFrame(() => {
-      const focusableElements = getFocusableElements()
-      focusableElements[0]?.focus()
-    })
-
     return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousBodyOverflow
-      previouslyFocusedElement?.focus()
-    }
-  }, [item, onClose])
+      if (dialog.open) {
+        dialog.close()
+      }
 
-  if (!item) return null
+      document.body.style.overflow = previousBodyOverflow
+    }
+  }, [item])
 
   return (
-    <div
+    <dialog
       ref={dialogRef}
-      className="fixed inset-0 z-100 flex items-center justify-center bg-black/70 px-4 py-6 backdrop-blur-sm"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
+      className="fixed inset-0 m-0 h-full max-h-none w-full max-w-none items-center justify-center overflow-y-auto bg-transparent px-4 py-6 backdrop:bg-black/70 backdrop:backdrop-blur-sm open:flex"
       aria-labelledby="application-lightbox-title"
-      tabIndex={-1}
-      aria-label={`Перегляд фото: ${item.title}`}
+      aria-describedby="application-lightbox-description"
+      onCancel={event => {
+        event.preventDefault()
+        onClose()
+      }}
+      onClick={event => {
+        if (event.target === event.currentTarget) {
+          onClose()
+        }
+      }}
     >
-      <div
-        className="bg-bg-light relative w-fit max-w-5xl overflow-hidden rounded-2xl shadow-xl"
-        onClick={event => event.stopPropagation()}
-      >
-        <button
-          type="button"
-          className="text-text-main absolute top-3 right-3 z-10 flex size-10 items-center justify-center rounded-full bg-white/90 text-xl leading-none shadow-sm transition-opacity duration-300 hover:opacity-80"
-          onClick={onClose}
-          aria-label="Закрити перегляд фото"
-        >
-          ×
-        </button>
+      {item && (
+        <div className="bg-bg-light relative max-h-full w-fit max-w-5xl overflow-y-auto rounded-2xl shadow-xl">
+          {/* Close button */}
+          <button
+            type="button"
+            className="text-text-main focus-visible:outline-accent absolute top-3 right-3 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/90 text-xl leading-none shadow-sm transition-opacity duration-300 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2"
+            onClick={onClose}
+            aria-label="Закрити перегляд фото"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
 
-        <img src={item.image} alt={item.imageAlt} className="max-h-[78vh] w-full object-contain" />
+          {/* Image */}
+          <img
+            src={item.image}
+            alt={item.imageAlt}
+            className="max-h-[78vh] w-full object-contain"
+          />
 
-        <div className="border-border-soft border-t px-5 py-4">
-          <h3 id="application-lightbox-title" className="text-text-inverse text-lg font-semibold">
-            {item.title}
-          </h3>
-          <p className="text-text-inverse mt-1 text-sm leading-6">{item.text}</p>
+          {/* Description */}
+          <div className="border-border-soft border-t px-5 py-4">
+            <h3 id="application-lightbox-title" className="text-text-inverse text-lg font-semibold">
+              {item.title}
+            </h3>
+
+            <p
+              id="application-lightbox-description"
+              className="text-text-inverse mt-1 text-sm leading-6"
+            >
+              {item.text}
+            </p>
+          </div>
         </div>
-      </div>
-    </div>
+      )}
+    </dialog>
   )
 }
 

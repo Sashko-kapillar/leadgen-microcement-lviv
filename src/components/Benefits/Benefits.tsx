@@ -7,10 +7,16 @@ const Benefits = () => {
   const { title, subtitle, items, cta } = benefitsSectionData
 
   return (
-    <section id="benefits" className="bg-bg-section py-16 md:py-24">
+    <section
+      id="benefits"
+      aria-labelledby="benefits-title"
+      className="bg-bg-section py-16 md:py-24"
+    >
       <div className="section-container">
         <header className="section-header">
-          <h2 className="section-title">{title}</h2>
+          <h2 id="benefits-title" className="section-title">
+            {title}
+          </h2>
 
           <p className="section-subtitle">{subtitle}</p>
         </header>
