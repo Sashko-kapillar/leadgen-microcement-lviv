@@ -7,7 +7,7 @@ export type HowStepItem = {
 
 export const howItWorksData = {
   title: 'Як це працює',
-  subtitle: 'Від фото приміщення до вибору матеріалу та монтажу під ключ.',
+  subtitle: 'Від першої консультації до реалізації вашого задуму.',
   steps: [
     {
       id: 1,
@@ -24,14 +24,14 @@ export const howItWorksData = {
     {
       id: 3,
       icon: '#selection',
-      title: 'Відвідуєте салон',
-      text: 'Підбираємо матеріал, фактуру, колір.',
+      title: 'Підбираємо рішення',
+      text: '	Обираєте фактуру та колір.',
     },
     {
       id: 4,
       icon: '#installation',
-      title: 'Монтаж під ключ',
-      text: 'Погоджуємо дату та приступаємо до робіт.',
+      title: 'Реалізуєте задум',
+      text: 'Працюєте з майстром або самостійно.',
     },
   ],
 } satisfies {

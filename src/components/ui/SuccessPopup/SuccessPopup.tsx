@@ -23,8 +23,9 @@ const SuccessPopup = ({
             className="text-accent flex size-7 shrink-0 items-center justify-center rounded-full sm:size-9"
             aria-hidden="true"
           >
-            <svg viewBox="0 0 24 24" fill="none" className="size-6 sm:size-8">
+            <svg viewBox="0 0 24 24" fill="none" className="size-6 sm:size-8" focusable="false">
               <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+
               <path
                 d="m8 12 2.5 2.5L16 9"
                 stroke="currentColor"
@@ -51,11 +52,17 @@ const SuccessPopup = ({
         </div>
 
         {/* Manager message */}
-        <p className="text-body text-text-soft">Ми скоро з вами зв’яжемося</p>
+        <p id="success-popup-description" className="text-body text-text-soft">
+          Ми скоро з вами зв’яжемося
+        </p>
       </div>
 
       {/* Promotional offer */}
-      <div className="w-full max-w-[560px]">{SHOW_PROMO_OFFER && <PromoOffer />}</div>
+      {SHOW_PROMO_OFFER && (
+        <div className="w-full max-w-[560px]">
+          <PromoOffer />
+        </div>
+      )}
 
       {/* Close button */}
       <button

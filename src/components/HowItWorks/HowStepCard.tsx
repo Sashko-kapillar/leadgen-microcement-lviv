@@ -13,12 +13,14 @@ const HowStepCard = ({ step, isLast = false }: HowStepCardProps) => {
     <li className="relative flex min-w-[82%] snap-center flex-col items-center sm:min-w-[70%] md:min-w-[48%] lg:min-w-0 lg:flex-1 lg:snap-align-none">
       <article className="border-border-soft bg-bg-card shadow-soft flex h-full min-h-[280px] w-full flex-col items-center justify-between gap-6 rounded-2xl border px-6 py-8 text-center lg:min-h-[270px] lg:px-5 lg:py-9">
         <div>
-          <svg className="text-accent size-16" aria-hidden="true">
+          <svg className="text-accent size-16" aria-hidden="true" focusable="false">
             <use href={`${iconsSprite}${step.icon}`} />
           </svg>
         </div>
 
-        <span className="text-accent text-lg leading-none font-semibold">{stepNumber}</span>
+        <span className="text-accent text-lg leading-none font-semibold" aria-hidden="true">
+          {stepNumber}
+        </span>
 
         <h3 className="text-text-main leading-tight font-semibold lg:text-base xl:text-lg">
           {step.title}

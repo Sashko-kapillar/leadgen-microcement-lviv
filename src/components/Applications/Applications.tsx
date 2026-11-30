@@ -17,10 +17,16 @@ const Applications = () => {
   }
 
   return (
-    <section id="applications" className="bg-dust-white section">
+    <section
+      id="applications"
+      aria-labelledby="applications-title"
+      className="bg-dust-white section"
+    >
       <div className="section-container">
         <header className="section-header">
-          <h2 className="section-title">{title}</h2>
+          <h2 id="applications-title" className="section-title">
+            {title}
+          </h2>
 
           <p className="section-subtitle">{subtitle}</p>
         </header>

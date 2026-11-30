@@ -227,7 +227,7 @@ function MobileHeader({ onShowHome }: MobileHeaderProps) {
           <button
             type="button"
             onClick={handleBrandClick}
-            className="font-unbounded text-xs font-medium tracking-[-0.03em] text-[#f5f1e9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5f1e9]"
+            className="font-unbounded text-cta-gold-focus focus-visible:outline-cta-gold-focus text-xs font-medium tracking-[-0.03em] focus-visible:outline-2 focus-visible:outline-offset-4"
             aria-label={`${mobileHeaderData.brand} — на початок сторінки`}
           >
             {mobileHeaderData.brand}
@@ -237,7 +237,7 @@ function MobileHeader({ onShowHome }: MobileHeaderProps) {
             ref={burgerButtonRef}
             type="button"
             onClick={openMenu}
-            className="grid size-11 place-items-center rounded-full text-[#f5f1e9] transition-colors duration-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f1e9]"
+            className="text-cta-gold-focus focus-visible:outline-cta-gold-focus grid size-11 place-items-center rounded-full transition-colors duration-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2"
             aria-label={mobileHeaderData.aria.openMenu}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation-menu"
@@ -280,7 +280,7 @@ function MobileHeader({ onShowHome }: MobileHeaderProps) {
             <button
               type="button"
               onClick={handleMobileBrandClick}
-              className="font-unbounded text-sm font-medium tracking-[-0.03em] text-[#f5f1e9] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5f1e9]"
+              className="font-unbounded text-cta-gold-focus focus-visible:outline-cta-gold-focus text-sm font-medium tracking-[-0.03em] focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               {mobileHeaderData.brand}
             </button>
@@ -289,7 +289,7 @@ function MobileHeader({ onShowHome }: MobileHeaderProps) {
               ref={closeButtonRef}
               type="button"
               onClick={closeMenu}
-              className="relative grid size-12 place-items-center rounded-full border border-white/15 text-[#f5f1e9] transition-colors duration-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f1e9]"
+              className="text-cta-gold-focus focus-visible:outline-cta-gold-focus relative grid size-12 place-items-center rounded-full border border-white/15 transition-colors duration-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2"
               aria-label={mobileHeaderData.aria.closeMenu}
             >
               <span className="relative block size-5" aria-hidden="true">
@@ -313,7 +313,7 @@ function MobileHeader({ onShowHome }: MobileHeaderProps) {
                       {item.number}
                     </span>
 
-                    <span className="font-unbounded flex-1 text-[clamp(1.125rem,5vw,1.5rem)] leading-tight font-medium tracking-[-0.04em] text-[#f5f1e9]">
+                    <span className="font-unbounded text-cta-gold-focus flex-1 text-[clamp(1.125rem,5vw,1.5rem)] leading-tight font-medium tracking-[-0.04em]">
                       {item.label}
                     </span>
 
@@ -345,7 +345,9 @@ function MobileHeader({ onShowHome }: MobileHeaderProps) {
                     onClick={() => handlePathClick(path.id)}
                     className="group flex min-h-12 w-full items-center justify-between py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dcb96f]"
                   >
-                    <span className="text-base font-semibold text-[#f5f1e9]">{path.label}</span>
+                    <span className="text-cta-gold-focus text-base font-semibold">
+                      {path.label}
+                    </span>
 
                     <span
                       className="text-xl text-[#dcb96f] transition-transform duration-200 group-hover:translate-x-1"

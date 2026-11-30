@@ -42,27 +42,37 @@ function App() {
         path="/"
       /> */}
 
-      <div className="bg-page min-h-screen w-full">
+      <div className="bg-page relative min-h-screen w-full">
         {showPolicy ? (
           <>
             <Header isPrivacy onShowHome={closePolicy} />
 
-            <PrivacyPolicy />
+            <main>
+              <PrivacyPolicy />
+            </main>
           </>
         ) : (
           <>
-            <div className="relative md:hidden">
+            {/* Responsive headers */}
+            <div className="md:hidden">
               <MobileHeader onShowHome={closePolicy} />
-              <MobileHero />
             </div>
 
             <div className="hidden md:block">
               <Header isPrivacy={false} onShowHome={closePolicy} />
-
-              <HeroWords />
             </div>
 
+            {/* Main page content */}
             <main>
+              {/* Responsive hero sections */}
+              <div className="md:hidden">
+                <MobileHero />
+              </div>
+
+              <div className="hidden md:block">
+                <HeroWords />
+              </div>
+
               <Benefits />
               <Applications />
               <HowItWorks />

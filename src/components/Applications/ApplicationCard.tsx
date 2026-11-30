@@ -23,6 +23,7 @@ const ApplicationCard = ({ item, onPreviewOpen }: ApplicationCardProps) => {
         className="focus-visible:outline-accent block w-full cursor-zoom-in overflow-hidden rounded-t-xl text-left focus-visible:outline-2 focus-visible:-outline-offset-2"
         onClick={() => onPreviewOpen(item)}
         aria-label={`Збільшити фото: ${item.title}`}
+        aria-haspopup="dialog"
       >
         <img
           src={item.image}
@@ -46,6 +47,8 @@ const ApplicationCard = ({ item, onPreviewOpen }: ApplicationCardProps) => {
           type="button"
           className="text-text-main hover:text-accent focus-visible:outline-accent mt-5 inline-flex w-fit cursor-pointer items-center text-sm font-medium transition-colors duration-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4"
           onClick={() => onPreviewOpen(item)}
+          aria-label={`${item.buttonLabel}: ${item.title}`}
+          aria-haspopup="dialog"
         >
           {item.buttonLabel}
           <span aria-hidden="true" className="ml-1">

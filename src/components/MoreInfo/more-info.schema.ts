@@ -8,15 +8,13 @@ export type City = (typeof cityValues)[number]
 
 const nameRegex = /^[A-Za-zА-Яа-яІіЇїЄєҐґ'’ -]{2,40}$/
 const phoneRegex = /^(\+?38)?0\d{9}$/
-const telegramRegex = /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/
 
-const normalizePhone = (value: string) => value.replace(/[^\d+]/g, '')
+const normalizePhone = (value: string) => value.replace(/[\s()-]/g, '')
 
-const isValidPhoneOrTelegram = (value: string) => {
-  const trimmedValue = value.trim()
-  const normalizedPhone = normalizePhone(trimmedValue)
+const isValidPhone = (value: string) => {
+  const normalizedPhone = normalizePhone(value.trim())
 
-  return phoneRegex.test(normalizedPhone) || telegramRegex.test(trimmedValue)
+  return phoneRegex.test(normalizedPhone)
 }
 
 const isRequestType = (value: unknown): value is RequestType => {
@@ -41,14 +39,14 @@ export const moreInfoSchema = z.object({
     .trim()
     .min(2, 'Введіть ім’я')
     .max(40, 'Ім’я занадто довге')
-    .regex(nameRegex, 'Ім’я може містити лише літери, пробіл, дефіс або апостроф'),
+    .regex(nameRegex, 'Ім’я: лише літери, пробіл, дефіс або апостроф'),
 
   contact: z
     .string()
     .trim()
     .min(1, 'Введіть номер телефону')
-    .max(40, 'Контакт занадто довгий')
-    .refine(isValidPhoneOrTelegram, {
+    .max(40, 'Номер занадто довгий')
+    .refine(isValidPhone, {
       message: 'Введіть коректний номер телефону',
     }),
 })
