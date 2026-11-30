@@ -18,6 +18,7 @@ const Modal = ({ children, onClose, labelledBy, describedBy }: ModalProps) => {
     if (!dialog) return
 
     const previousBodyOverflow = document.body.style.overflow
+    const previousActiveElement = document.activeElement
 
     if (!dialog.open) {
       dialog.showModal()
@@ -33,6 +34,10 @@ const Modal = ({ children, onClose, labelledBy, describedBy }: ModalProps) => {
       }
 
       document.body.style.overflow = previousBodyOverflow
+
+      if (previousActiveElement instanceof HTMLElement && previousActiveElement.isConnected) {
+        previousActiveElement.focus({ preventScroll: true })
+      }
     }
   }, [])
 
